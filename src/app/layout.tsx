@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { Fraunces, Bricolage_Grotesque, Spline_Sans_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+const fraunces = localFont({
+  src: "./fonts/Fraunces-Variable.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-fraunces",
   display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const bricolage = localFont({
+  src: "./fonts/BricolageGrotesque-Variable.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-bricolage",
   display: "swap",
 });
 
-const splineMono = Spline_Sans_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const splineMono = localFont({
+  src: "./fonts/SplineSansMono-Variable.woff2",
+  weight: "400 500",
+  style: "normal",
   variable: "--font-spline-mono",
   display: "swap",
 });
