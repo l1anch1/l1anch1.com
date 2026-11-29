@@ -155,30 +155,14 @@ export default function ProjectsPage() {
 
       <main className="mx-auto max-w-[1080px] px-6 pb-20 sm:px-10">
         <section className="pb-12 pt-10">
-          <motion.span
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease, delay: 0.08 }}
-            className="u-label text-clay"
-          >
-            {t("allProjects")}
-          </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease, delay: 0.14 }}
-            className="mt-3 font-serif text-[52px] font-semibold leading-[1] tracking-[-0.02em] text-ink sm:text-[68px]"
+            className="font-serif text-[52px] font-semibold leading-[1] tracking-[-0.02em] text-ink sm:text-[68px]"
           >
             {t("projectsTitle")}
           </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease, delay: 0.2 }}
-            className="mt-5 max-w-[70ch] text-[17px] leading-relaxed text-ink-soft"
-          >
-            {t("projectsSubtitle")}
-          </motion.p>
         </section>
 
         <motion.div
@@ -219,11 +203,7 @@ export default function ProjectsPage() {
           </label>
         </motion.div>
 
-        <div className="mt-4 font-mono text-[12px] text-faint">
-          {filteredProjects.length} {t("projectCount")}
-        </div>
-
-        <div className="mt-4">
+        <div className="mt-5">
           <AnimatePresence mode="wait">
             {filteredProjects.length > 0 ? (
               <motion.div
@@ -301,13 +281,6 @@ function ProjectRow({
           <h2 className="font-serif text-[32px] font-semibold leading-none tracking-[-0.01em] text-ink transition-colors group-hover:text-green sm:text-[36px]">
             {project.title}
           </h2>
-          {project.featured && <span className="text-[16px] text-clay">★</span>}
-          <span className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.07em] text-faint">
-            {project.categories.map((category) => (
-              <span key={category}>{t(filterKeyMap[category])}</span>
-            ))}
-            <span className="text-green">{project.language}</span>
-          </span>
         </div>
 
         <p className="mt-3 max-w-[68ch] text-[15px] leading-relaxed text-ink-soft">{project.description[language]}</p>
@@ -315,7 +288,7 @@ function ProjectRow({
         {project.metrics && (
           <div className="mt-4 flex flex-wrap gap-2">
             {project.metrics.map((metric) => (
-              <span key={metric} className="border border-clay/40 bg-clay/5 px-2 py-1 font-mono text-[11px] text-clay">
+              <span key={metric} className="border border-clay/40 bg-clay/5 px-2 py-1 font-mono text-[12px] text-clay">
                 {metric}
               </span>
             ))}
@@ -323,7 +296,7 @@ function ProjectRow({
         )}
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pt-5">
-          <span className="max-w-[520px] font-mono text-[11px] leading-relaxed text-faint">
+          <span className="max-w-[520px] font-mono text-[12px] leading-relaxed text-faint">
             {project.techStack.join(" · ")}
           </span>
           <span className="flex flex-wrap gap-4">
@@ -342,7 +315,7 @@ function ProjectLink({ href, label, accent = false }: { href: string; label: str
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`font-mono text-[11px] uppercase tracking-[0.07em] underline underline-offset-4 transition-colors ${
+      className={`font-mono text-[12px] uppercase tracking-[0.06em] underline underline-offset-4 transition-colors ${
         accent
           ? "text-clay decoration-clay/40 hover:decoration-clay"
           : "text-ink decoration-rule hover:text-green hover:decoration-green"

@@ -25,7 +25,7 @@ const config: Config = {
           2: "#566B45",
         },
         clay: "#A4502B", // sharp secondary ink
-        faint: "#9A9784", // muted metadata
+        faint: "#68665A", // readable muted metadata (AA on paper)
         rule: "#CFC9B6", // hairline rules
       },
       fontFamily: {

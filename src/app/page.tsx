@@ -89,13 +89,6 @@ const experience = [
   },
 ];
 
-const proofPoints = [
-  { value: "90%+", en: "Human–AI agreement", zh: "人机评分一致率" },
-  { value: "100K+", en: "Repositories analyzed", zh: "分析代码仓库" },
-  { value: "+40%", en: "Retrieval recall", zh: "检索召回提升" },
-  { value: "−60%", en: "First-token latency", zh: "首字响应延迟" },
-];
-
 const ease = [0.2, 0.7, 0.2, 1] as const;
 
 export default function Home() {
@@ -107,27 +100,18 @@ export default function Home() {
 
       <main className="mx-auto max-w-[1080px] px-6 pb-20 sm:px-10">
         <section className="pb-16 pt-12 sm:pb-20 sm:pt-20">
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease, delay: 0.08 }}
-            className="u-label text-clay"
-          >
-            {t("heroRole")}
-          </motion.p>
-
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease, delay: 0.15 }}
-            className="relative mt-5 max-w-[960px]"
+            className="relative max-w-[960px]"
           >
             <h1 className="relative z-[2] font-serif text-[14vw] font-semibold leading-[0.9] tracking-[-0.045em] text-ink sm:text-[82px] lg:text-[96px]">
               {language === "zh" ? "AI 系统 × 软件工程" : "AI Systems × Software Engineering"}
             </h1>
             <span
               aria-hidden
-              className="pointer-events-none absolute left-[5px] top-[5px] z-[1] font-serif text-[14vw] font-semibold leading-[0.9] tracking-[-0.045em] text-green opacity-45 sm:text-[82px] lg:text-[96px]"
+              className="pointer-events-none absolute left-[4px] top-[4px] z-[1] font-serif text-[14vw] font-semibold leading-[0.9] tracking-[-0.045em] text-green opacity-30 sm:text-[82px] lg:text-[96px]"
             >
               {language === "zh" ? "AI 系统 × 软件工程" : "AI Systems × Software Engineering"}
             </span>
@@ -158,48 +142,12 @@ export default function Home() {
               {t("viewExperience")}
               <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
-            <a
-              href="https://github.com/l1anch1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center px-3 font-mono text-[12px] uppercase tracking-[0.08em] text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-clay hover:decoration-clay"
-            >
-              {t("githubProfile")} ↗
-            </a>
           </motion.div>
         </section>
 
-        <motion.section
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          aria-label={language === "zh" ? "关键成果" : "Selected impact"}
-          className="grid grid-cols-2 border-y-[3px] border-ink md:grid-cols-4"
-        >
-          {proofPoints.map((item, index) => (
-            <div
-              key={item.value + item.en}
-              className={`py-6 pr-4 md:px-5 ${
-                index % 2 === 1 ? "border-l border-rule" : ""
-              } ${index > 1 ? "border-t border-rule md:border-t-0" : ""} ${
-                index > 0 && index % 2 === 0 ? "md:border-l" : ""
-              }`}
-            >
-              <div className="font-serif text-[34px] font-semibold leading-none text-clay sm:text-[42px]">
-                {item.value}
-              </div>
-              <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-faint">
-                {item[language]}
-              </div>
-            </div>
-          ))}
-        </motion.section>
-
-        <section className="pt-20">
+        <section className="pt-8 sm:pt-12">
           <div className="mb-2 flex items-center gap-4 border-t-[3px] border-ink pt-3.5">
             <h2 className="font-serif text-[28px] font-semibold text-ink">{t("featuredWorks")}</h2>
-            <span className="flex-1" />
-            <span className="font-mono text-[12px] tracking-[0.08em] text-clay">SELECTED / 03</span>
           </div>
 
           {featuredProjects.map((project, index) => (
@@ -222,14 +170,14 @@ export default function Home() {
                 <p className="mt-4 max-w-[64ch] text-[16px] leading-relaxed text-ink-soft">
                   {project.description[language]}
                 </p>
-                <p className="mt-4 font-mono text-[11px] text-faint">{project.stack}</p>
+                <p className="mt-4 font-mono text-[12px] text-faint">{project.stack}</p>
               </div>
               <div className="md:text-right">
                 <div className="font-serif text-[28px] font-semibold text-clay">{project.metric}</div>
-                <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.06em] text-faint">
+                <div className="mt-1 font-mono text-[12px] uppercase tracking-[0.05em] text-faint">
                   {project.metricLabel[language]}
                 </div>
-                <div className="mt-5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink underline decoration-rule underline-offset-4 group-hover:text-green group-hover:decoration-green">
+                <div className="mt-5 font-mono text-[12px] uppercase tracking-[0.05em] text-ink underline decoration-rule underline-offset-4 group-hover:text-green group-hover:decoration-green">
                   {project.linkLabel[language]} ↗
                 </div>
               </div>
@@ -244,8 +192,6 @@ export default function Home() {
         <section className="pt-20">
           <div className="mb-2 flex items-center gap-4 border-t-[3px] border-ink pt-3.5">
             <h2 className="font-serif text-[28px] font-semibold text-ink">{t("experienceLog")}</h2>
-            <span className="flex-1" />
-            <span className="font-mono text-[12px] tracking-[0.08em] text-clay">2024 — 2026</span>
           </div>
 
           {experience.map((item, index) => (
@@ -259,7 +205,7 @@ export default function Home() {
             >
               <div>
                 <div className="font-serif text-[20px] font-semibold text-ink">{item.organization}</div>
-                <div className="mt-1 font-mono text-[11px] text-faint">{item.period}</div>
+                <div className="mt-1 font-mono text-[12px] text-faint">{item.period}</div>
               </div>
               <div>
                 <div className="font-mono text-[12px] uppercase tracking-[0.06em] text-green">

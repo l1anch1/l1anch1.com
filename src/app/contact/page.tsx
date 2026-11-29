@@ -72,19 +72,11 @@ export default function ContactPage() {
       <main className="mx-auto max-w-[1080px] px-6 pb-20 sm:px-10">
         {/* ── Header ── */}
         <section className="pt-10 pb-12">
-          <motion.span
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease, delay: 0.1 }}
-            className="u-label"
-          >
-            {t("channelSecure")}
-          </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease, delay: 0.16 }}
-            className="mt-3 font-serif text-[52px] font-semibold leading-[1.02] tracking-[-0.02em] text-ink sm:text-[64px]"
+            className="font-serif text-[52px] font-semibold leading-[1.02] tracking-[-0.02em] text-ink sm:text-[64px]"
           >
             {t("contactTitle")}
           </motion.h1>

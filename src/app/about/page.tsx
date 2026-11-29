@@ -68,33 +68,6 @@ const experiences: Experience[] = [
   },
 ];
 
-const principles = [
-  {
-    number: "01",
-    title: { en: "Evaluation first", zh: "评测先行" },
-    description: {
-      en: "Define executable checks, benchmark design, and failure modes before optimizing model behavior.",
-      zh: "在优化模型行为之前，先定义可执行验证、Benchmark 设计与失败模式。",
-    },
-  },
-  {
-    number: "02",
-    title: { en: "Systems over demos", zh: "系统而非 Demo" },
-    description: {
-      en: "Connect data production, model calls, orchestration, observability, and interfaces into repeatable pipelines.",
-      zh: "将数据生产、模型调用、任务编排、可观测性与交互界面连接成可重复运行的 Pipeline。",
-    },
-  },
-  {
-    number: "03",
-    title: { en: "Measure the bottleneck", zh: "量化系统瓶颈" },
-    description: {
-      en: "Use profiling, controlled experiments, and quality metrics to decide what to improve next.",
-      zh: "通过性能分析、受控实验与质量指标决定下一步优化方向。",
-    },
-  },
-];
-
 const skillCategories = [
   {
     name: { en: "Languages", zh: "编程语言" },
@@ -121,19 +94,11 @@ export default function ExperiencePage() {
 
       <main className="mx-auto max-w-[1080px] px-6 pb-20 sm:px-10">
         <section className="pb-16 pt-10">
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease, delay: 0.08 }}
-            className="u-label text-clay"
-          >
-            {language === "zh" ? "构建、评测、部署" : "BUILD · EVALUATE · SHIP"}
-          </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease, delay: 0.14 }}
-            className="mt-3 max-w-[850px] font-serif text-[52px] font-semibold leading-[1.02] tracking-[-0.02em] text-ink sm:text-[68px]"
+            className="max-w-[850px] font-serif text-[52px] font-semibold leading-[1.02] tracking-[-0.02em] text-ink sm:text-[68px]"
           >
             {language === "zh" ? "工程经历与方法" : "Engineering Experience"}
           </motion.h1>
@@ -141,22 +106,13 @@ export default function ExperiencePage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease, delay: 0.22 }}
-            className="mt-9 grid max-w-[82ch] gap-5"
+            className="mt-7 max-w-[72ch]"
           >
             <p className="text-[18px] leading-[1.8] text-ink-soft">{t("aboutBio1")}</p>
-            <p className="text-[18px] leading-[1.8] text-ink-soft">{t("aboutBio2")}</p>
-            <a
-              href="https://l1anch1.github.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-fit font-mono text-[12px] uppercase tracking-[0.07em] text-clay underline decoration-clay/40 underline-offset-4 hover:decoration-clay"
-            >
-              {language === "zh" ? "前往学术主页：论文、学术 CV 与研究方向" : "Academic profile: publications, CV & research"} ↗
-            </a>
           </motion.div>
         </section>
 
-        <SectionHeader title={t("experienceLog")} label="2024 — 2026" />
+        <SectionHeader title={t("experienceLog")} />
         <section className="pb-16">
           {experiences.map((item, index) => (
             <motion.article
@@ -167,7 +123,7 @@ export default function ExperiencePage() {
               transition={{ duration: 0.5, ease, delay: index * 0.05 }}
               className="grid gap-5 border-b border-rule py-9 md:grid-cols-[180px_minmax(0,1fr)]"
             >
-              <div className="font-mono text-[12px] uppercase tracking-[0.05em] text-faint">
+              <div className="font-mono text-[12px] uppercase tracking-[0.04em] text-faint">
                 <div className="text-clay">{item.period}</div>
                 <div className="mt-2">{item.location[language]}</div>
               </div>
@@ -187,25 +143,7 @@ export default function ExperiencePage() {
           ))}
         </section>
 
-        <SectionHeader title={language === "zh" ? "工程方法" : "How I Build"} label="PRINCIPLES" />
-        <section className="grid gap-0 pb-16 md:grid-cols-3">
-          {principles.map((principle, index) => (
-            <motion.article
-              key={principle.number}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.5, ease, delay: index * 0.06 }}
-              className="border-b border-rule py-7 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
-            >
-              <span className="font-mono text-[12px] text-clay">{principle.number}</span>
-              <h2 className="mt-3 font-serif text-[24px] font-semibold text-ink">{principle.title[language]}</h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{principle.description[language]}</p>
-            </motion.article>
-          ))}
-        </section>
-
-        <SectionHeader title={t("techArsenal")} label="STACK" />
+        <SectionHeader title={t("techArsenal")} />
         <section className="grid gap-10 pb-4 md:grid-cols-3">
           {skillCategories.map((category, index) => (
             <motion.div
@@ -233,12 +171,10 @@ export default function ExperiencePage() {
   );
 }
 
-function SectionHeader({ title, label }: { title: string; label: string }) {
+function SectionHeader({ title }: { title: string }) {
   return (
     <div className="flex items-center gap-4 border-t-[3px] border-ink pt-3.5">
       <h2 className="font-serif text-[28px] font-semibold text-ink">{title}</h2>
-      <span className="flex-1" />
-      <span className="font-mono text-[12px] tracking-[0.08em] text-clay">{label}</span>
     </div>
   );
 }

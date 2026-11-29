@@ -1,12 +1,6 @@
 const footerLinks = [
-  { label: "Academic", href: "https://l1anch1.github.io", external: true },
   { label: "GitHub", href: "https://github.com/l1anch1", external: true },
   { label: "Email", href: "mailto:l1anch1@outlook.com", external: false },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/anchi-li-b2992a373",
-    external: true,
-  },
 ] as const;
 
 interface SiteFooterProps {
@@ -16,9 +10,9 @@ interface SiteFooterProps {
 export default function SiteFooter({ className = "" }: SiteFooterProps) {
   return (
     <footer
-      className={`mx-auto flex max-w-[1080px] flex-col gap-4 border-t border-ink/70 px-6 py-7 font-mono text-[12px] tracking-[0.04em] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-10 ${className}`}
+      className={`mx-auto flex max-w-[1080px] items-center justify-between gap-4 border-t border-ink/70 px-6 py-6 font-mono text-[12px] tracking-[0.04em] text-faint sm:px-10 ${className}`}
     >
-      <span>© 2026 Anchi Li · AI &amp; Software Engineering</span>
+      <span>© 2026 Anchi Li</span>
       <nav aria-label="Social links" className="flex flex-wrap gap-x-5 gap-y-2">
         {footerLinks.map((link) => (
           <a

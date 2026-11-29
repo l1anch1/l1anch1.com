@@ -32,14 +32,14 @@ body {
   font-feature-settings: "ss01", "cv01";
 }
 
-/* ── Atmosphere: halftone dots + paper grain (depth, not flat) ── */
+/* ── Quiet paper texture ── */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.4;
+  opacity: 0.26;
   background-image: radial-gradient(rgba(62, 82, 52, 0.1) 1px, transparent 1.4px);
   background-size: 7px 7px;
 }
@@ -50,7 +50,7 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.06;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -91,7 +91,7 @@ header {
     text-transform: uppercase;
     letter-spacing: 0.16em;
     font-size: 12px;
-    color: #9a9784;
+    color: #68665a;
   }
 
   /* Solid ink button (no rounded pill, no soft shadow) */
